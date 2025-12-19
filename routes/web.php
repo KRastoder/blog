@@ -12,9 +12,10 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
-Route::get('/admin',[AdminControler::class,'homePage'])->name('admin'); // Prebaciti za middleware
-Route::get('/create-blog-form',[BlogController::class , 'createForm'])->name('blog.create.form');
-Route::post('/store-blog',[BlogController::class , 'store'])->name('blog.store');
+Route::get('/admin', [AdminControler::class, 'homePage'])->name('admin'); // Prebaciti za middleware
+Route::get('/create-blog-form', [BlogController::class, 'createForm'])->name('blog.create.form');
+Route::post('/store-blog', [BlogController::class, 'store'])->name('blog.store');
+Route::post('delete-post/{id}', [BlogController::class, 'delete'])->name('blog.delete');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {
@@ -22,4 +23,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard');
 });
 
-require __DIR__.'/settings.php';
+require __DIR__ . '/settings.php';

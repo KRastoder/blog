@@ -1,31 +1,28 @@
-interface Post {
-    id: number;
-    title: string;
-    content: string;
-    created_at: string;
-    updated_at: string;
-}
-interface Admin{
-  name : string
+import { BlogPost, User } from "@/types/index";
+import Post from "./admin/Post";
+
+
+interface HomePageInterface {
+    posts: BlogPost,
+    admin: User,
 }
 
-interface HomePageInterface{
-  posts:Post,
-  admin:Admin,
-}
-
-export default function HomePage({ posts, admin }:HomePageInterface) {
+export default function HomePage({ posts, admin }: HomePageInterface) {
     return (
-        <div>
-            <h1>Welcome {admin.name}</h1>
+        <div className=" flex flex-col mt-8  gap-10">
+            <div className="flex flex-col gap-5">
+                <h1 className="text-center text-6xl">Welcome {admin.name}</h1>
 
-            <h1>All posts</h1>
-            <section>
+                <h1 className="text-4xl text-center">All posts</h1>
+            </div>
+            <section className="w-1/2 m-auto flex flex-col gap-1">
                 {posts.map(post => (
-                    <div key={post.id}>
-                        <h2>{post.title}</h2>
-                        <p>{post.content}</p>
-                    </div>
+                    <Post
+                        key={post.id}
+                        id={post.id}
+                        title={post.title}
+                        content={post.content}
+                    />
                 ))}
             </section>
         </div>
