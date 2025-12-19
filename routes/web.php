@@ -16,6 +16,7 @@ Route::get('/admin', [AdminControler::class, 'homePage'])->name('admin'); // Pre
 Route::get('/create-blog-form', [BlogController::class, 'createForm'])->name('blog.create.form');
 Route::post('/store-blog', [BlogController::class, 'store'])->name('blog.store');
 Route::post('delete-post/{id}', [BlogController::class, 'delete'])->name('blog.delete');
+Route::post('update-post/{id}', [BlogController::class, 'update'])->name('blog.update');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', function () {

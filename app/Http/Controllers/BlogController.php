@@ -30,4 +30,24 @@ class BlogController extends Controller
         }
         return redirect()->back();
     }
+    public function update(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'content' => 'required|string',
+        ]);
+
+        $blog = Blog::find($id);
+
+        if (!$blog) {
+            return redirect()->back()->with('error', 'Blog not found');
+        }
+
+        $blog->update([
+            'title' => $validated['title'],
+            'content' => $validated['content'],
+        ]);
+
+        return redirect()->back()->with('success', 'Blog updated successfully');
+    }
 }
